@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `getSmartCode` returns the `ASYNC` SmartCode as a string, so it can be wrapped in a condition before it is rendered
+
 ### Fixed
 
 - `ASYNC` SmartCode shows the page as soon as the Wingify tag fails to load, instead of keeping it hidden until `settingsTimeout`

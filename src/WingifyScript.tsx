@@ -17,23 +17,46 @@
 import React from 'react';
 import { buildSmartCode } from './smartCode.generated';
 
-interface WingifyScriptProps {
+export interface SmartCodeOptions {
   accountId: string;
-  type?: 'ASYNC' | 'SYNC';
   settingsTimeout?: number;
   hideElement?: string;
   hideElementStyle?: string;
+}
+
+interface WingifyScriptProps extends SmartCodeOptions {
+  type?: 'ASYNC' | 'SYNC';
   scriptAttributes?: React.ScriptHTMLAttributes<HTMLScriptElement>;
   linkAttributes?: React.LinkHTMLAttributes<HTMLLinkElement>;
 }
 
+/** Returns the ASYNC SmartCode as a string, for apps that render the script tag themselves. */
+export const getSmartCode = ({
+  accountId,
+  settingsTimeout = 2000,
+  hideElement = 'body',
+  hideElementStyle = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+}: SmartCodeOptions): string => {
+  if (!accountId) {
+    console.error('Wingify: Account ID is required');
+    return '';
+  }
+
+  // After FCP, hide_element() is '' — rAF must not re-append the hide style.
+  return buildSmartCode({
+    accountId,
+    settingsTimeout,
+    hideElement,
+    hideElementStyle,
+  });
+};
 
 export const WingifyScript: React.FC<WingifyScriptProps> = ({
   accountId,
   type = 'SYNC',
-  settingsTimeout = 2000,
-  hideElement = 'body',
-  hideElementStyle = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+  settingsTimeout,
+  hideElement,
+  hideElementStyle,
   scriptAttributes = {},
   linkAttributes = {},
 }) => {
@@ -50,8 +73,7 @@ export const WingifyScript: React.FC<WingifyScriptProps> = ({
       return null;
     }
 
-    // After FCP, hide_element() is '' — rAF must not re-append the hide style.
-    const smartCode = buildSmartCode({
+    const smartCode = getSmartCode({
       accountId,
       settingsTimeout,
       hideElement,
