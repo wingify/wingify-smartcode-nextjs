@@ -49,7 +49,7 @@ var getSmartCode = function (_a) {
 };
 exports.getSmartCode = getSmartCode;
 var WingifyScript = function (_a) {
-    var accountId = _a.accountId, _b = _a.type, type = _b === void 0 ? 'SYNC' : _b, settingsTimeout = _a.settingsTimeout, hideElement = _a.hideElement, hideElementStyle = _a.hideElementStyle, _c = _a.scriptAttributes, scriptAttributes = _c === void 0 ? {} : _c, _d = _a.linkAttributes, linkAttributes = _d === void 0 ? {} : _d;
+    var accountId = _a.accountId, _b = _a.type, type = _b === void 0 ? 'ASYNC' : _b, settingsTimeout = _a.settingsTimeout, hideElement = _a.hideElement, hideElementStyle = _a.hideElementStyle, _c = _a.scriptAttributes, scriptAttributes = _c === void 0 ? {} : _c, _d = _a.linkAttributes, linkAttributes = _d === void 0 ? {} : _d;
     try {
         var scriptType = typeof type === 'string' ? type.toLowerCase() : 'async';
         if (!accountId) {

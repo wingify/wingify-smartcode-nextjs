@@ -53,7 +53,7 @@ export const getSmartCode = ({
 
 export const WingifyScript: React.FC<WingifyScriptProps> = ({
   accountId,
-  type = 'SYNC',
+  type = 'ASYNC',
   settingsTimeout,
   hideElement,
   hideElementStyle,

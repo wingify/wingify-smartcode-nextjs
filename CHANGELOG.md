@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `getSmartCode` returns the `ASYNC` SmartCode as a string, so it can be wrapped in a condition before it is rendered
 
+### Changed
+
+- **BREAKING:** Changed the default `type` from `'SYNC'` to `'ASYNC'`, so an unresponsive Wingify host delays the page by at most `settingsTimeout`. Pass `type="SYNC"` to keep the blocking tag. `ASYNC` renders an inline script, so a Content Security Policy that only allows `https://edge.wingify.net` also needs a nonce, passed through `scriptAttributes`
+
 ### Fixed
 
 - `ASYNC` SmartCode shows the page as soon as the Wingify tag fails to load, instead of keeping it hidden until `settingsTimeout`
