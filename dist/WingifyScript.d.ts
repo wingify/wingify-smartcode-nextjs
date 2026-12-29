@@ -14,15 +14,18 @@
  * limitations under the License.
  */
 import React from 'react';
-interface WingifyScriptProps {
+export interface SmartCodeOptions {
     accountId: string;
-    type?: 'ASYNC' | 'SYNC';
     settingsTimeout?: number;
     hideElement?: string;
     hideElementStyle?: string;
+}
+interface WingifyScriptProps extends SmartCodeOptions {
+    type?: 'ASYNC' | 'SYNC';
     scriptAttributes?: React.ScriptHTMLAttributes<HTMLScriptElement>;
     linkAttributes?: React.LinkHTMLAttributes<HTMLLinkElement>;
 }
-
+/** Returns the ASYNC SmartCode as a string, for apps that render the script tag themselves. */
+export declare const getSmartCode: ({ accountId, settingsTimeout, hideElement, hideElementStyle, }: SmartCodeOptions) => string;
 export declare const WingifyScript: React.FC<WingifyScriptProps>;
 export {};

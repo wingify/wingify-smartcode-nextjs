@@ -83,6 +83,34 @@ To add a nonce attribute for Content Security Policy:
 />
 ```
 
+### Rendering the Script Yourself
+
+`getSmartCode` returns the `ASYNC` SmartCode as a string. Use it when the SmartCode has to run behind your own condition, for example to keep automated browsers out of your tests:
+
+```tsx
+// app/layout.tsx
+import { getSmartCode } from 'wingify-smartcode-nextjs';
+
+const smartCode = getSmartCode({ accountId: 'YOUR_ACCOUNT_ID' });
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!navigator.webdriver){${smartCode}}`,
+          }}
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+It accepts `accountId`, `settingsTimeout`, `hideElement` and `hideElementStyle`, with the same defaults as the component. The values are written into an inline script, so do not pass user input. Render the result as a plain inline `<script>` as shown; the SmartCode reads its nonce from `document.currentScript`.
+
 ## Props
 
 The `WingifyScript` component accepts the following props:
@@ -90,7 +118,7 @@ The `WingifyScript` component accepts the following props:
 | Prop               | Type                     | Required | Default                                                                                | Description                                         |
 | ------------------ | ------------------------ | -------- | -------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | `accountId`        | `string`                 | ✅ Yes   | —                                                                                      | Your Wingify account ID                             |
-| `type`             | `'ASYNC' \| 'SYNC'`      | No       | `'SYNC'`                                                                               | Type of SmartCode script loading                    |
+| `type`             | `'ASYNC' \| 'SYNC'`      | No       | `'ASYNC'`                                                                              | Type of SmartCode script loading. `SYNC` blocks rendering until the tag responds, and `settingsTimeout` does not apply to it |
 | `settingsTimeout`  | `number`                 | No       | `2000`                                                                                 | Timeout for settings initialization                 |
 | `hideElement`      | `string`                 | No       | `'body'`                                                                               | CSS selector for the element to be hidden           |
 | `hideElementStyle` | `string`                 | No       | `'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important'` | CSS styles applied to the hidden element            |
