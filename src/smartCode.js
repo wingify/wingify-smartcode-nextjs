@@ -56,6 +56,8 @@ window._wingify_code ||
       addScript: function (e) {
         var t = i.createElement('script');
         t.src = e;
+        // A blocked or failed tag must not keep the page hidden until the timeout.
+        t.onerror = code.finish;
         r.nonce && t.setAttribute('nonce', r.nonce);
         t.fetchPriority = 'high';
         i.head.appendChild(t);
